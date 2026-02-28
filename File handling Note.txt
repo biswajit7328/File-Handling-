@@ -1,0 +1,159 @@
+
+FILE HANDLING:-
+     *File handling is the process of performing operations on files by using python language.
+PROCESS OF FILE HANDLING:-
+ 1. Open a file
+ 2.perform operations(read,write,append)
+ 3.close the file
+
+*OPENING THE FILE:-
+    By using open function we can open a file for performing operations.
+    Syntax: open(path,mode)
+    Note-
+    open function create a file object on which we can perform operation.
+path: path is used to specify the location of the file.
+           
+    1.if python and text file are in the same location:-
+        Then we can directly give the file name. 
+    2.if python and text file are in different locations:-
+        Then we have to give the entire path of the file.
+ mode: mode of operation(read,write,append)
+    
+     1. w- write mode
+     2. a- append mode
+     3. r- read mode
+   
+*WRITE MODE:-
+--------------
+    We open a file in write mode when we have to write some data into the file.
+    Once we open a file in write mode Then
+    *If the file is not present in the specified location it will create a new file.
+    *If file is presenet it will erase all the existing data and write new data.
+Method to write data into the file:-
+    1.write() method
+    2.writelines() method
+WRITE METHOD:-
+---------------
+It is used to write only string type data into the file.
+Syntax: fileobject.write(data)
+Note:-
+    Data must be in string format otherwise it will throw an error.
+ex:-
+fo=open('data.txt','w')
+s='hello world'
+fo.write(s)
+fo.close()
+WRITE LINES METHOD:-
+---------------------
+It is used to write multiple lines into the file in the form of string only.
+syntax:-
+fileobject.writelines(list of strings)
+Note:-
+Any collection type of data but in must be only string as elements.
+ex:-
+fo=open('data.txt','w')
+l=['hello\n','world\n','welcome\n']
+fo.writelines()
+fo.close()
+APPEND:-
+-------------
+    we open a file in append mode when we have to add new data into the files along with existing data.
+    *Once we open a file in append mode then:-
+    *If the file is not present in the specified location it will create a new file.
+    *If file is presenet it will allow to add new data at the end of the file.
+Note:-
+    we can use write() and writelines() methods to add new data into the file in append mode.
+ex:-
+fo=open('data.txt','a')
+fo.writelines('this is additional data')
+fo.close()
+
+
+READ MODE:-
+------------
+We open a file in read mode when we have to read the data from the files.
+*Once we open a file in read mode then:-
+*If the file is not present in the specified location it will throw an error.
+*If file is presenet it will allow to read the data from the file.
+*In order to read the data from the file we have following methods:-
+    1.read() method
+    2.readline() method
+    3.readlines() method
+READ METHOD:-
+--------------
+It is used to read the entire data from the file.
+syntax: fileobject.read()
+
+ex:-
+f=open('new.txt','r')
+data=f.read()
+print(type(data))
+print(data)
+print(f.tell())
+f.seek(5)
+prnt(f.tell())
+data1=f.read()
+print(type(data1))
+print(data1)
+f.close()
+READLINE METHOD:-
+-----------------
+It is used to read a single line from the file and represent in the form of string.
+syntax: fileobject.readline()
+ex:-
+f=open('new.txt','r')
+data=f.readline()
+print(type(data))
+print(data)
+data1=f.readline()
+print(type(data1))
+print(data1)
+f.seek(50)
+data1=f.readline(10)
+print(type(data1))
+print(data1)
+READLINES METHOD:-
+-----------------
+It is used to read entire the data from the file and represent in the form of list of strings.
+syntax: fileobject.readlines()
+ex:-
+fo=open('append.txt','r')
+data=fo.readlines()
+print(type(data))
+print(data)
+
+Tell():-
+-----------
+Tell method is used for specifying the current position of the cursor.
+syntax: fileobject.tell()
+Seek:-
+-----------
+    It is used to change file pointer from one palce to another place.
+syntax:- fileobject.seek()
+    
+
+
+Importatnt method of FileHandling:-
+1.Name:-It gives name of the open file.
+2.Mode:-It gives mode in which we have  open file.
+3.Readable:-It returns true if the file is opened in read mode otherwise false.
+4.Writable:-It returns true if the file is opened in write/append mode otherwise false.
+5.Closed:-It returns true if the file is closed otherwise false.
+ex:-
+fo=open('hai.txt','a')
+print(fo.name)
+print(fo.mode)
+print(fo.readable())#False
+print(fo.writable())#True
+fo.close()
+print(fo.closed)#True
+
+
+Opening a file using with keyword:-
+*By using with keyword we can open a file in the form of blocks.
+*All file operation at one place.
+*If we open a file by using with keyword by default file will be closed after the block execution.
+ex:-
+with open('writing.txt','w') as file:
+    file.write('this data is one block')
+print(file.closed)#True
